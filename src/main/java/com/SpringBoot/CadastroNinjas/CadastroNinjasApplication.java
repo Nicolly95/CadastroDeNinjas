@@ -1,13 +1,13 @@
-package com.SpringBoot.demo;
+package com.SpringBoot.CadastroNinjas;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class DemoApplication {
+public class CadastroNinjasApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(DemoApplication.class, args);
+		SpringApplication.run(CadastroNinjasApplication.class, args);
 	}
 
 }

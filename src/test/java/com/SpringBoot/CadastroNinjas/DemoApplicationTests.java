@@ -1,4 +1,4 @@
-package com.SpringBoot.demo;
+package com.SpringBoot.CadastroNinjas;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
