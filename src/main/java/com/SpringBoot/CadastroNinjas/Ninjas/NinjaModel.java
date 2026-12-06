@@ -19,8 +19,10 @@ public class NinjaModel {
   private Long id;
   private String nome;
   private int idade;
-  private String email;
   private String rank;
+
+  @Column(unique = true)
+  private String email;
 
   @ManyToOne //Many Ninjas to One Missao
   private List<MissoesModel> missoes;
