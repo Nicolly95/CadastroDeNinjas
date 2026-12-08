@@ -20,7 +20,7 @@ public class MissoesModel {
   private String nome;
   private String dificuldade;
 
-  @OneToMany(mappedBy = "missoes") // One Missao to Many Ninjas
+  @OneToMany(mappedBy = "missoes_id") // One Missao to Many Ninjas
   private List<NinjaModel> ninjas;
 
 }
