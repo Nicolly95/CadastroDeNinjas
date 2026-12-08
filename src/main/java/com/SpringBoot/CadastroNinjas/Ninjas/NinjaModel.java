@@ -25,6 +25,7 @@ public class NinjaModel {
   private String email;
 
   @ManyToOne //Many Ninjas to One Missao
+  @JoinColumn(name = "missoes_id")
   private List<MissoesModel> missoes;
 
 }
