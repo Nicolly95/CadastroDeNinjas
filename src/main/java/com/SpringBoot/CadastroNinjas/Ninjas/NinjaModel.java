@@ -26,6 +26,6 @@ public class NinjaModel {
 
   @ManyToOne //Many Ninjas to One Missao
   @JoinColumn(name = "missoes_id")
-  private List<MissoesModel> missoes;
+  private MissoesModel missoes;
 
 }
