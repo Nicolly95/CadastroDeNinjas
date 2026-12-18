@@ -1,15 +1,29 @@
 package com.SpringBoot.CadastroNinjas.Missoes;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping
+@RequestMapping("/missoes")
 public class MissoesController {
 
-  @GetMapping("/missoes")
+  @GetMapping("/exibe")
   public String exibeMissoes() {
-    return "Sou uma missão";
+    return "Lista missões:";
   }
+
+  @PostMapping("/criar")
+  public String criaMissoes() {
+    return "Cira missões";
+  }
+
+  @PutMapping("/atualizar{ID}")
+  public String atualizaMissoes() {
+    return "Atualiza missões";
+  }
+
+  @DeleteMapping("/excluir{ID}")
+  public String deletaMissoes() {
+    return "Deleta missões";
+  }
+
 }
