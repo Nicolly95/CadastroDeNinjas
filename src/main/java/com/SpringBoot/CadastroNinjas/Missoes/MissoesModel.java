@@ -1,5 +1,6 @@
 package com.SpringBoot.CadastroNinjas.Missoes;
 import com.SpringBoot.CadastroNinjas.Ninjas.NinjaModel;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -21,6 +22,7 @@ public class MissoesModel {
   private String dificuldade;
 
   @OneToMany(mappedBy = "missoes") // One Missao to Many Ninjas
+  @JsonIgnore
   private List<NinjaModel> ninjas;
 
 }
