@@ -5,13 +5,13 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/ninjas")
 public class NinjaController {
 
-  @GetMapping("/exibe")
+  @GetMapping("/exibir")
   public String exibeTodosOsNinjas() {
     return "Rota para retornar lista de Ninjas";
   }
 
-  @GetMapping("/exibe{ID}")
-  public String exibeNinjaPorID() {
+  @GetMapping("/exibir{ID}")
+  public String exibeNinjaPorID(Long id) {
     return "Rota para retornar um Ninja pelo seu ID";
   }
 

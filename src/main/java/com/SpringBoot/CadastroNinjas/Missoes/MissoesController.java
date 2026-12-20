@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/missoes")
 public class MissoesController {
 
-  @GetMapping("/exibe")
+  @GetMapping("/exibir")
   public String exibeMissoes() {
     return "Lista missões:";
   }
