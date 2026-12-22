@@ -1,31 +1,38 @@
 package com.SpringBoot.CadastroNinjas.Ninjas;
 import org.springframework.web.bind.annotation.*;
+import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/ninjas")
 public class NinjaController {
 
-  @GetMapping("/exibir")
-  public String exibeTodosOsNinjas() {
-    return "Rota para retornar lista de Ninjas";
+  private NinjaService ninjaService;
+  public NinjaController(NinjaService ninjaService) {
+    this.ninjaService = ninjaService;
   }
 
-  @GetMapping("/exibir{ID}")
-  public String exibeNinjaPorID(Long id) {
-    return "Rota para retornar um Ninja pelo seu ID";
+  @GetMapping("/exibir")
+  public List<NinjaModel> exibeTodosOsNinjas() {
+    return ninjaService.exibeTodosOsNinjas();
+  }
+
+  @GetMapping("/exibir/{id}")
+  public Optional<NinjaModel> exibeNinjaPorID(@PathVariable Long id) {
+    return ninjaService.exibeNinjaPorID(id);
   }
 
   @PostMapping("/criar")
-  public String adicionaNinja() {
-    return "Rota para adicionar novo Ninja";
+  public NinjaModel adicionaNinja(@RequestBody NinjaModel ninja) {
+    return ninjaService.adicionaNinja(ninja);
   }
 
-  @PutMapping("/atualizar{ID}")
+  @PutMapping("/atualizar/{id}")
   public String atualizaNinjaPorID() {
     return "Rota para atualizar o atributo de um Ninja pelo seu ID";
   }
 
-  @DeleteMapping("/excluir{ID}")
+  @DeleteMapping("/excluir/{id}")
   public String deletaNinjaPorID() {
     return "Rota para deletar um Ninja pelo seu ID";
   }
