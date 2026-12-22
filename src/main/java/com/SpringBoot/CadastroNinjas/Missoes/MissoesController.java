@@ -16,12 +16,12 @@ public class MissoesController {
     return "Cira missões";
   }
 
-  @PutMapping("/atualizar{ID}")
+  @PutMapping("/atualizar/{id}")
   public String atualizaMissoes() {
     return "Atualiza missões";
   }
 
-  @DeleteMapping("/excluir{ID}")
+  @DeleteMapping("/excluir/{id}")
   public String deletaMissoes() {
     return "Deleta missões";
   }
