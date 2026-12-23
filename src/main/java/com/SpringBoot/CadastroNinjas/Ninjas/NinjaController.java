@@ -28,13 +28,13 @@ public class NinjaController {
   }
 
   @PutMapping("/atualizar/{id}")
-  public String atualizaNinjaPorID() {
-    return "Rota para atualizar o atributo de um Ninja pelo seu ID";
+  public Optional<NinjaModel> atualizaNinja(@PathVariable Long id, @RequestBody NinjaModel ninjaAtualizado) {
+    return ninjaService.atualizaNinja(id, ninjaAtualizado);
   }
 
   @DeleteMapping("/excluir/{id}")
-  public String deletaNinjaPorID() {
-    return "Rota para deletar um Ninja pelo seu ID";
+  public void deletaNinjaPorID(@PathVariable Long id) {
+    ninjaService.deletaNinjaPorID(id);
   }
 
 }
