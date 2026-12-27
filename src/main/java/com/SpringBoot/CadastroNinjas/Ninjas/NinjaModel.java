@@ -18,6 +18,7 @@ public class NinjaModel {
   private String nome;
   private int idade;
   private String rank;
+  private double altura;
 
   @Column(unique = true)
   private String email;
