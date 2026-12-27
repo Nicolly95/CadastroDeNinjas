@@ -9,8 +9,11 @@ import java.util.Optional;
 public class NinjaService {
 
   private NinjaRepository ninjaRepository;
-  public NinjaService(NinjaRepository ninjaRepository) {
+  private NinjaMapper ninjaMapper;
+
+  public NinjaService(NinjaRepository ninjaRepository, NinjaMapper ninjaMapper) {
     this.ninjaRepository = ninjaRepository;
+    this.ninjaMapper = ninjaMapper;
   }
 
   public List<NinjaModel> exibeTodosOsNinjas() {
@@ -21,8 +24,10 @@ public class NinjaService {
     return ninjaRepository.findById(id);
   }
 
-  public NinjaModel adicionaNinja(NinjaModel ninja) {
-    return ninjaRepository.save(ninja);
+  public NinjaDTO adicionaNinja(NinjaDTO ninjaDTO) {
+    NinjaModel ninjaModel = ninjaMapper.map(ninjaDTO);            // mapeia ninjaDTO em ninjaModel
+    NinjaModel ninjaSalvo = ninjaRepository.save(ninjaModel);     // persiste ninjaModel ao BD e salva como ninjaSalvo
+    return ninjaMapper.map(ninjaSalvo);                           // mapeia ninjaSalvo em ninjaDTO
   }
 
   @Transactional

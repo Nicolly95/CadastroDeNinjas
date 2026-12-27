@@ -23,8 +23,8 @@ public class NinjaController {
   }
 
   @PostMapping("/criar")
-  public NinjaModel adicionaNinja(@RequestBody NinjaModel ninja) {
-    return ninjaService.adicionaNinja(ninja);
+  public NinjaDTO adicionaNinja(@RequestBody NinjaDTO ninjaDTO) {
+    return ninjaService.adicionaNinja(ninjaDTO);
   }
 
   @PutMapping("/atualizar/{id}")
